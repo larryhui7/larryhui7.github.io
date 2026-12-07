@@ -92,7 +92,7 @@ params:
           "<em>Fun fact: Ich kann ein bisschen Deutsch.</em>",
           "<em>Fun fact: Saying Foxtrot is pretentious; fox is better.</em>",
           "<em>Fun fact: The Jaguar XKSS or D-Type is the best car of all time.</em>",
-          "<em>Fun fact: This has been 23 fun facts, and now you've seen them all!</em>"
+          "<em>Fun fact: This has been 25 fun facts, and now you've seen them all!</em>"
         ];
 
         // Get current index from localStorage or start at 0
