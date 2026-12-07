@@ -29,7 +29,7 @@ menu:
       weight: 5
 
 params:
-  description: "This website hosts Larry Hui's research papers, books, course materials, data, curriculum vitae, and contact information."
+  description: "Welcome to my page! I am a first-year Master's student in Robotics at the University of Pennsylvania, affiliated with the GRASP Lab. I graduated from UC Berkeley with a degree in Mechanical Engineering. Have some fun exploring my page to see some projects, classes, and research I've been involved in! Feel free to contact me as well!"
   author: Larry Hui
   # googleAnalyticsID: "G-XXXXX"
   DateFormat: "January 2006"
