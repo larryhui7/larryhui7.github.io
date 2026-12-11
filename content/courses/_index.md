@@ -3,12 +3,12 @@ title: "Courses"
 description: "Courses on philology by Larry Hui and esteemed colleagues. For undergraduate and graduate students."
 ---
 
-This section is mainly dedicated to the <span style="border-bottom: 2px solid maroon; padding-bottom: 1px;">classes</span> I have taken throughout my time at college at [UC Berkeley](https://www.berkeley.edu/) and my year abroad at [Imperial College London](https://www.imperial.ac.uk/). Certain projects for classes I have done can be found under the project tab so check those out!
+This section is mainly dedicated to the <span style="border-bottom: 2px solid maroon; padding-bottom: 1px;">classes</span> I have taken throughout my time at college at [UC Berkeley](https://www.berkeley.edu/), my year abroad at [Imperial College London](https://www.imperial.ac.uk/), and my Master's at the [University of Pennsylvania](https://www.upenn.edu/). Certain projects for classes I have done can be found under the project tab so check those out!
 
 ## Mechanical Design & Manufacturing
 Courses emphasizing CAD, structural mechanics, materials, and fabrication.  
 - **ENGIN 26** – *Three-Dimensional Modeling for Design* by [Dr. Kourosh Youssefi](https://me.berkeley.edu/people/k-youssefi/)
-- **ENGIN29/MECENG 135Y** – *Manufacturing and Design Communication (Imperial)* taught by [Dr. Marc Masen](https://profiles.imperial.ac.uk/m.masen)
+- **ENGIN29/MECENG 135Y** – *Manufacturing and Design Communication (Imperial)* taught by [Professor Marc Masen](https://profiles.imperial.ac.uk/m.masen)
 - **MECENG 108** – *Mechanical Behavior of Engineering Materials* taught by [Professor Robert O. Ritchie](https://www2.lbl.gov/ritchie/People/RITCHIE/index.html)
 - **MECENG 110** – *Introduction to Product Development* taught by [Dr. Ala Moradian](https://me.berkeley.edu/people/ala-moradian/)
 - **MECENG 102B** – *Mechatronics Design* taught by [Professor Lining Yao](https://me.berkeley.edu/people/lining-yao/)
@@ -19,6 +19,8 @@ Courses emphasizing CAD, structural mechanics, materials, and fabrication.
 
 ## Controls, Robotics & Mechatronic Systems
 Dynamic modeling, control theory, estimation, and autonomous systems.  
+- **MEAM 5170** – *Control and Optimization with Applications in Robotics (Penn)* taught by [Professor Michael Posa](https://dair.seas.upenn.edu/)
+- **MEAM 6240** – *Distributed Robotics (Penn)* taught by [Professor Cynthia Sung](https://sung.engineering.upenn.edu/)
 - **MECENG 132** – *Dynamic Systems & Feedback* taught by [Dr. George Anwar](https://me.berkeley.edu/people/george-anwar/)
 - **MECENG 193B** – *Feedback Control of Legged Robots* taught by [Professor Koushil Sreenath](https://me.berkeley.edu/people/koushil-sreenath/)
 - **MECENG 233** – *Advanced Control Theory II (Graduate)* taught by [Professor Masayoshi Tomizuka](https://me.berkeley.edu/people/masayoshi-tomizuka/)
@@ -32,6 +34,8 @@ Dynamic modeling, control theory, estimation, and autonomous systems.
 
 ## Computational Modeling, Optimization & Simulation
 Numerical methods, optimization, and data-driven modeling.  
+- **CIS 6280** – *World Models (Penn)* taught by [Professor Jiatao Gu](https://jiataogu.me/)
+- **CIS 5800** – *Machine Perception (Penn)* taught by [Professor Camillo Jose Taylor](https://www.cis.upenn.edu/~cjtaylor/)
 - **EECS 127** – *Optimization Models in Engineering* taught by [Professor Somayeh Sojoudi](https://me.berkeley.edu/people/somayeh-sojoudi/)
 - **MECENG C180** – *Engineering Analysis Using the Finite Element Method* taught by [Professor Tarek I. Zohdi](https://me.berkeley.edu/people/tarek-i-zohdi/)
 - **COMPSCI 189** – *Introduction to Machine Learning* taught by [Professor Jonathan R. Shewchuk](https://people.eecs.berkeley.edu/~jrs/)
@@ -44,10 +48,10 @@ Numerical methods, optimization, and data-driven modeling.
 
 ## Thermal & Fluid Sciences
 Transport phenomena and energy systems.  
-- **EAPME 106Y** – *Thermodynamics 2 (Imperial)* taught by [Dr. Huizhi Wang](https://profiles.imperial.ac.uk/huizhi.wang)
-- **EAPME 118Y** – *Heat Transfer (Imperial)* taught by [Dr. Teng Cao](https://profiles.imperial.ac.uk/t.cao)
+- **EAPME 106Y** – *Thermodynamics 2 (Imperial)* taught by [Professor Huizhi Wang](https://profiles.imperial.ac.uk/huizhi.wang)
+- **EAPME 118Y** – *Heat Transfer (Imperial)* taught by [Professor Teng Cao](https://profiles.imperial.ac.uk/t.cao)
 - **MECENG 151B** – *Convective Transport & Computational Methods* taught by [Professor Van P. Carey](https://me.berkeley.edu/people/van-p-carey/)
-- **EAPME 137** – *Fluid Mechanics 2 (Imperial)* taught by [Dr. Peter Johnson](https://profiles.imperial.ac.uk/peter.johnson)
+- **EAPME 137** – *Fluid Mechanics 2 (Imperial)* taught by [Professor Peter Johnson](https://profiles.imperial.ac.uk/peter.johnson)
 
 ---
 
@@ -81,7 +85,7 @@ Courses broadening cultural, historical, and creative literacy.
 - **HISTORY 100B** – *Special Topics in European History* taught by [Dr. Robert Iafolla](https://history.berkeley.edu/people/faculty/visiting/robert-iafolla)
 - **MUSIC 128** – *Topics in the History of Music* taught by [Dr. David H. Miller](https://music.berkeley.edu/people/david-h-miller) 
 - **MUSIC 168CS** – *Piano / Fortepiano Performance Studio* taught by [Dr. Jeffrey Sykes](https://music.berkeley.edu/people/jeffrey-sykes?page=1)
-- **EAPME 124Y** – *Equality & Diversity in Engineering (Imperial)* taught by [Dr. Julie Varley](https://www.linkedin.com/in/julie-varley-182b6440/?originalSubdomain=uk)
+- **EAPME 124Y** – *Equality & Diversity in Engineering (Imperial)* taught by [Professor Julie Varley](https://www.linkedin.com/in/julie-varley-182b6440/?originalSubdomain=uk)
 - **DIGHUM 100** – *Theory and Method in Digital Humanities* taught by [Dr. Scott Caddy](https://summerdigitalhumanities.berkeley.edu/people/scott-caddy)
 
 ---
