@@ -3,7 +3,7 @@ title: "CI-MPC for Dexterous In-Hand Manipulation"
 date: 2026-12-11
 weight: 1
 draft: false
-author: ["Zihao Zhou", "Aashay Shah", "Larry Hui"]
+author: ["Larry Hui", "Zihao Zhou", "Aashay Shah"]
 tags: ["robotics", "manipulation", "contact-implicit MPC", "DDP", "trajectory optimization", "Drake", "dexterous hands", "Allegro", "finger gaiting", "operational space control", "MEAM 5170"]
 description: "MEAM 5170 final project: when does contact-implicit MPC discover new, distant contacts? A re-implementation of CI-MPC with box-DDP on smoothed quasi-dynamic contact, on an Allegro and a Tesollo DG-3F-M hand, executed in Drake physics with five low-level controllers."
 summary: "Does contact-implicit MPC discover new contacts and finger gaits, or only adjust the ones it has? We re-implemented CI-MPC (box-DDP on smoothed quasi-dynamic contact) on two robot hands, executed the plans in Drake physics with five low-level controllers, and ran fourteen experiments. Discovery is local, set by a 25 mm detection cutoff, and the planned forces transfer to physics while the planned motions don't."
@@ -284,16 +284,48 @@ A real fingertip only pushes while it is pressed in (about 0.33 mm per 10 N in o
 
 Less smoothing ($\kappa \ge 3000$) does produce real releases, but the quasi-dynamic plan has no inertia. It assumes the other fingers pick up the load within one 0.1 s step, while in Drake an unsupported ball falls 49 mm in that time. Every run that gaits repeatedly drops the ball, usually 0.1–0.2 s after a release starts. The same gravity limit sets the discovery radius on a free object: in physics the Allegro only catches the ball from 2–3 mm, not 25 mm.
 
-### 5. Less smoothing shrinks the physical basin, and costs more compute
+### 5. Less smoothing shrinks the physical basin
 
 Over 3,750 trials on the free sphere, we measured which initial offsets, tilts, openings and velocities converge to a fixed pose, at $\kappa$ from 50 to 5000 in all three plants.
 
 ![Basin of convergence success fraction vs planner kappa, in three plants](images/basin_fractions.png)
 <p class="cm-figcap">Success fraction vs planner κ (Wilson 95% CI). Red: Drake physics. Blue: exact CQDC. Grey: smoothed planning model.</p>
 
-Less smoothing never enlarges the physical basin. For tilt it falls from 32% to 4%, and for initial velocity from 100% to 32%. Neither quasi-dynamic plant predicts this: both succeed on 83–100% of starts at every $\kappa$. Higher $\kappa$ also makes the optimizer work harder. Time per DDP iteration goes from 24 to 39 ms, and in closed loop 95% of warm-started solves hit the 20-iteration limit at $\kappa = 5000$, against 33% at $\kappa = 50$. A lower planner cost doesn't mean better manipulation either: re-scored in exact contact, the $\kappa = 5000$ plan scores best and the $\kappa = 50$ plan worst, yet in Drake $\kappa = 5000$ drops the ball and $\kappa = 50$ holds it.
+Less smoothing never enlarges the physical basin. For tilt it falls from 32% to 4%, and for initial velocity from 100% to 32%. Neither quasi-dynamic plant predicts this: both succeed on 83–100% of starts at every $\kappa$.
 
-Nothing ran in real time. Contact-model evaluations take about 94% of the solve time, and our Python DDP needs 275 ms per 100 ms control step on the hinge. The paper reports about 20 Hz with Crocoddyl in C++.
+### 6. Experiment 14B: closed-loop rotation in Drake vs κ
+
+Experiment 14 asks how $\kappa$ changes the optimization itself. Part B runs the full free-rotation task closed loop in Drake: the Allegro rotates the free 1 kg sphere at 0.29 rad/s for 8 s, starting with the tips 1 mm off the ball. Only the planner's $\kappa$ changes. The horizon, cost weights, solver tolerances and the contact controller's gains (tuned at $\kappa = 100$) stay fixed, and each MPC step warm-starts from the shifted previous plan with a 20-iteration budget. Each $\kappa$ ran 3 times. The trajectories were identical across repeats, so the repeats only measure timing.
+
+| $\kappa$ | Outcome | Mean yaw error in the hand | Warm solve, median [p10–p90] | Solves at the 20-iteration limit | ms / iteration |
+|---|---|---|---|---|---|
+| 50 | held 8 s, 99% | 1.66° | 449 ms [287–693] | 33% | 28 |
+| 100 | held 8 s, 99% | 1.06° | 539 ms [355–885] | 48% | 28 |
+| 500 | held 8 s, 100% | 0.54° | 623 ms [474–745] | 56% | 32 |
+| 1000 | held 8 s, 99% | 0.57° | 679 ms [461–1048] | 68% | 36 |
+| 2000 | **fell at 5.0 s** | 0.97° | 755 ms [615–997] | 80% | 38 |
+| 5000 | **fell at 1.9 s** (spun +23° first) | 2.80° | 909 ms [695–1290] | 95% | 46 |
+
+![Experiment 14B: solve time, iterations, termination, yaw and ball height vs kappa in closed loop](images/kappa_closed.png)
+<p class="cm-figcap">(a) Solve time of every warm-started solve while the ball is in the hand, over 3 repeats (×: first, cold solve). (b) Iterations per solve. (c) Why each solve stopped. (d) Yaw error and (e) ball height, repeat 0. (f) Warm-started solves from the same three mid-rotation states.</p>
+
+- **Less smoothing makes every solve slower and less finished.** Each iteration gets more expensive (28 → 46 ms), and the share of solves cut off at the iteration budget rises from 33% to 95%. At $\kappa = 5000$ no warm-started solve converges, and the planner fails outright once per repeat.
+- **Physically, $\kappa \le 1000$ holds and tracks, best at 500–1000** (0.5–0.6° mean yaw error). $\kappa \ge 2000$ loses the ball with the gains tuned at $\kappa = 100$, matching the basin study above.
+- **A lower planner cost doesn't mean better manipulation.** In part A (the same first solve for every $\kappa$), every plan reaches about 0.03 in its own model. Re-scored in exact contact, the ranking reverses: the $\kappa = 5000$ plan scores best (0.077) and the $\kappa = 50$ plan worst (4.06). Yet in Drake, $\kappa = 5000$ drops the ball and $\kappa = 50$ holds it. The objective measures agreement with a model, not physical success.
+- **The planning model can't tell them apart.** Run with the planning model as the plant, every $\kappa$ rotates at least 99.6% with at most 2.5 mm of drift.
+
+<div class="cm-grid">
+<figure>
+<video controls muted loop playsinline preload="metadata"><source src="videos/allegro_kappa500.mp4" type="video/mp4"></video>
+<div class="cm-cap"><b>κ = 500:</b> held for 8 s with the smallest tracking error (0.54°).</div>
+</figure>
+<figure>
+<video controls muted loop playsinline preload="metadata"><source src="videos/allegro_kappa5000.mp4" type="video/mp4"></video>
+<div class="cm-cap"><b>κ = 5000:</b> the ball spins +23° at 1.8 s and falls at 1.9 s. 95% of solves hit the iteration limit.</div>
+</figure>
+</div>
+
+No $\kappa$ runs in real time: the median solve is 4.5–9× the 100 ms control step. Contact-model evaluations take about 94% of the solve time (measured on the hinge, where our Python DDP needs 275 ms per step). The paper reports about 20 Hz with Crocoddyl in C++.
 
 ## Lessons and next steps
 
