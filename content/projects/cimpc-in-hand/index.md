@@ -169,6 +169,37 @@ Everything is in Python on Drake 1.58 [4] and qsim [5], which we patched to buil
 
 Each video shows an oblique and a top view, with timelines of the object's yaw, the fingertip gaps and the measured contact forces. These two runs sum up the project: on the hinge the planner finds a real gait, and on the free sphere it holds the ball but never lets go of it.
 
+### The planner on other objects
+
+The same planner, with no changes besides the object model, also turns a spoked valve, a rod standing upright or lying across the palm, and a sphere resting on a pedestal. These runs execute each plan in the planner's own smoothed model, not in Drake physics. Turning them in physics is harder: on the hinge, Drake reaches 58% of the commanded rotation for the DG-3F-M's valve and 92% for its vertical rod, and the free valve drops within 0.1 s.
+
+<div class="cm-grid">
+<figure>
+<video controls muted loop playsinline preload="metadata"><source src="videos/planner_dg3fm_valve_rotz.mp4" type="video/mp4"></video>
+<div class="cm-cap"><b>Valve on a hinge, DG-3F-M.</b> 362° (100%), mean solve 3.6 s per step.</div>
+</figure>
+<figure>
+<video controls muted loop playsinline preload="metadata"><source src="videos/planner_allegro_sphere_supported.mp4" type="video/mp4"></video>
+<div class="cm-cap"><b>Sphere resting on a pedestal, Allegro.</b> 166° (100%), mean solve 0.7 s.</div>
+</figure>
+<figure>
+<video controls muted loop playsinline preload="metadata"><source src="videos/planner_dg3fm_rod_rotz_vertical.mp4" type="video/mp4"></video>
+<div class="cm-cap"><b>Vertical rod on a hinge, DG-3F-M.</b> 362° (100%), mean solve 4.4 s.</div>
+</figure>
+<figure>
+<video controls muted loop playsinline preload="metadata"><source src="videos/planner_allegro_rod_rotz_horizontal.mp4" type="video/mp4"></video>
+<div class="cm-cap"><b>Horizontal rod on a hinge, Allegro.</b> 362° (100%), mean solve 3.4 s.</div>
+</figure>
+<figure>
+<video controls muted loop playsinline preload="metadata"><source src="videos/planner_allegro_rod_free_vertical.mp4" type="video/mp4"></video>
+<div class="cm-cap"><b>Free vertical rod, Allegro.</b> Held by the fingers alone: 133° (100%) with 1 mm of drift, mean solve 7.7 s.</div>
+</figure>
+<figure>
+<video controls muted loop playsinline preload="metadata"><source src="videos/planner_allegro_valve_free.mp4" type="video/mp4"></video>
+<div class="cm-cap"><b>Free valve, Allegro.</b> 179° (98%) with 14 mm of drift, mean solve 4.3 s.</div>
+</figure>
+</div>
+
 ### 1. Discovery reaches exactly as far as the 25 mm cutoff
 
 We opened the fingers 1–40 mm from the object at $\kappa = 30$ to 1000, with the open pose as the homing reference so the cost couldn't pull the fingers in.
